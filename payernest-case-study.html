@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <title>PayerNest Case Study | David Duron</title>
+  <meta name="description"
+    content="Case study: PayerNest, a full-stack healthcare provider credentialing and payer enrollment SaaS built end-to-end by David Duron." />
+  <meta name="author" content="David Duron" />
+  <meta name="theme-color" content="#f5efe4" />
+  <link rel="canonical" href="https://emt2dev.github.io/payernest-case-study.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="PayerNest Case Study | David Duron" />
+  <meta property="og:description"
+    content="How PayerNest was designed, engineered, secured, and operated end-to-end as a solo-built healthcare credentialing SaaS." />
+  <meta property="og:url" content="https://emt2dev.github.io/payernest-case-study.html" />
+  <meta property="og:image" content="./assets/media/images/david/suit.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="shortcut icon" href="./assets/media/favicon.ico" type="image/x-icon" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="David Duron, back to home">
+        <span class="brand-mark" aria-hidden="true">DD</span>
+        <span class="brand-text">
+          <span class="brand-name">David Duron</span>
+          <span class="brand-role">Senior Software Engineer</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="index.html#story">Story</a>
+        <a href="index.html#notes">Principles</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="availability" id="availability" role="status" aria-live="polite" title="Available 8am&ndash;6pm ET">
+          <span class="availability-dot" aria-hidden="true"></span>
+          <span id="availabilityText">Available for calls</span>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer"
+          aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            aria-hidden="true">
+            <path d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <span class="brand-mark" aria-hidden="true">DD</span>
+      <button type="button" class="icon-btn" id="drawerClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile primary">
+      <a href="index.html#story"><span>01</span>Story</a>
+      <a href="index.html#notes"><span>02</span>Principles</a>
+      <a href="index.html#work"><span>03</span>Work</a>
+      <a href="index.html#contact"><span>04</span>Contact</a>
+    </nav>
+
+    <div class="drawer-contact">
+      <p class="drawer-label">Direct line</p>
+      <a href="mailto:emt2dev@gmail.com">emt2dev@gmail.com</a>
+      <a href="tel:+18635957454">(863) 595-7454</a>
+      <p class="drawer-note">Available for calls, 8am &ndash; 6pm ET</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section class="case-hero container" id="top" aria-labelledby="case-title">
+      <a class="case-back" href="index.html#work" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M12 5l-7 7 7 7" />
+        </svg>
+        Back to selected work
+      </a>
+
+      <div class="case-badges" data-reveal>
+        <span class="case-badge case-badge--accent">Case Study</span>
+        <span class="case-badge">Healthcare SaaS</span>
+        <span class="case-badge">Production-Hardened</span>
+      </div>
+
+      <p class="kicker" data-reveal><span class="kicker-index">03</span> Selected work / PayerNest</p>
+      <h1 id="case-title" data-reveal>PayerNest: full-stack provider credentialing &amp; <em>payer enrollment SaaS.</em></h1>
+      <p class="case-lede" data-reveal>
+        Designed, engineered, secured, and operated end-to-end as a solo developer&mdash;combining a Next.js dashboard,
+        ASP.NET Core API, MySQL 8.4 persistence, in-request CSV ingestion, and a hardened self-hosted Linux stack behind
+        Cloudflare Tunnels.
+      </p>
+
+      <div class="case-meta" data-reveal aria-label="Project details">
+        <div class="case-meta-item">
+          <span class="case-meta-label">Role</span>
+          <span class="case-meta-value">Solo Founder &amp; Full-Stack Engineer</span>
+        </div>
+        <div class="case-meta-item">
+          <span class="case-meta-label">Domain</span>
+          <span class="case-meta-value">Provider Credentialing &amp; Payer Enrollment</span>
+        </div>
+        <div class="case-meta-item">
+          <span class="case-meta-label">Ownership</span>
+          <span class="case-meta-value">Architecture, UI, API, DB, Security &amp; Ops</span>
+        </div>
+        <div class="case-meta-item">
+          <span class="case-meta-label">Deployment</span>
+          <span class="case-meta-value">Docker Compose on Hardened Ubuntu</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="case-section case-section--tight" aria-labelledby="summary-heading">
+        <div class="section-head" data-reveal>
+          <p class="kicker"><span class="kicker-index">01</span> Overview</p>
+          <h2 id="summary-heading">Built for clarity, control, and <em>reliable operations.</em></h2>
+        </div>
+        <div class="case-prose" data-reveal>
+          <p>
+            <strong>PayerNest</strong> is a full-stack SaaS platform built from the ground up to streamline healthcare
+            provider credentialing, payer enrollment, and recredentialing workflows. As the sole engineer, I owned every
+            layer of the lifecycle&mdash;from domain modeling and reusable UI architecture to API security, CSV data
+            ingestion, performance benchmarking, and self-hosted Linux operations.
+          </p>
+          <p>
+            Rather than adopting heavy third-party identity providers or over-engineered message brokers, PayerNest was
+            built around <strong>operational simplicity, strict data isolation, and predictable memory usage</strong>&mdash;with
+            every major architectural choice validated against real runtime behavior.
+          </p>
+          <div class="case-pills" aria-label="Technology stack">
+            <span class="case-pill">Next.js</span>
+            <span class="case-pill">ASP.NET Core (C#)</span>
+            <span class="case-pill">EF Core (Pomelo)</span>
+            <span class="case-pill">MySQL 8.4</span>
+            <span class="case-pill">JWT + HTTP-Only Cookies</span>
+            <span class="case-pill">Docker / Compose</span>
+            <span class="case-pill">Ubuntu + UFW</span>
+            <span class="case-pill">Cloudflare Tunnels</span>
+            <span class="case-pill">Grafana / Loki / Prometheus</span>
+            <span class="case-pill">Alertmanager</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="problem-heading">
+        <div class="case-section-header" data-reveal>
+          <p class="kicker"><span class="kicker-index">02</span> The problem</p>
+          <h2 id="problem-heading">Credentialing work is complex. The system <em>shouldn't be.</em></h2>
+        </div>
+        <div class="case-prose" data-reveal>
+          <p>
+            Medical practices and credentialing teams juggle complex, multi-step enrollment workflows across Medicare,
+            Medicaid, commercial payers, and CAQH. Tracking initial credentialing, recredentialing, contracting, and
+            required documentation manually creates bottlenecks, while off-the-shelf systems often lack clean deployment
+            isolation or force opaque, automated decisions.
+          </p>
+          <div class="case-callout">
+            <p><strong>Core design goals:</strong> Model every payer application and recredentialing event as its own
+              discrete record for accurate KPI reporting; keep human experts in control of credentialing decisions; and
+              run reliably on cost-effective, self-hosted infrastructure with minimal public attack surface and full
+              observability.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="architecture-heading">
+        <div class="case-section-header" data-reveal>
+          <p class="kicker"><span class="kicker-index">03</span> System architecture</p>
+          <h2 id="architecture-heading">A simple topology with <em>clear boundaries.</em></h2>
+          <p>
+            PayerNest runs as a containerized, multi-service application on a hardened Ubuntu Linux host behind
+            Cloudflare. Public ingress is terminated at Cloudflare and routed through a Cloudflare Tunnel, keeping
+            application ports off the public internet.
+          </p>
+        </div>
+
+        <div class="case-diagram" data-reveal aria-label="Architecture diagram">
+          <pre>[ Public Internet ]
+        │  (HTTPS / TLS Termination)
+        ▼
+[ Cloudflare Tunnel ]
+        │  (Zero direct public app ports)
+        ▼
+┌─────────────────────────────────────────────────────────────┐
+│ Ubuntu Server (UFW default-deny, key-based SSH)             │
+│                                                             │
+│  ┌───────────────────────────────────────────────────────┐  │
+│  │ Docker Network (pelican_network)                      │  │
+│  │                                                       │  │
+│  │  Next.js Dashboard  ──►  PCredAPI (ASP.NET Core)      │  │
+│  │  (HTTP-only Cookie)      (Port 8080, JWT, IDOR Checks │  │
+│  │                           In-Request CSV Ingestion)   │  │
+│  │                                │                      │  │
+│  │                                ▼                      │  │
+│  │  Persistent Volumes       MySQL 8.4 (EF Core)         │  │
+│  │  (/app/imports,           (Separate Migration &amp;       │  │
+│  │   /app/documents)          Runtime Connections)       │  │
+│  └───────────────────────────────────────────────────────┘  │
+│                                                             │
+│  Observability: Grafana • Loki • Alloy • Prometheus         │
+│                 Node Exporter • Alertmanager                │
+└─────────────────────────────────────────────────────────────┘</pre>
+        </div>
+
+        <div class="case-grid" data-reveal>
+          <article class="case-card">
+            <h3>Frontend &amp; UX</h3>
+            <p>
+              Built the client-facing credentialing dashboard with Next.js using reusable component patterns paired with
+              centralized context management and build/start/stop scripts.
+            </p>
+          </article>
+          <article class="case-card">
+            <h3>Backend API</h3>
+            <p>
+              Engineered an ASP.NET Core API to handle credentialing workflows, payer enrollment, contracting, JWT
+              authentication, and in-request CSV file imports over the internal Docker network.
+            </p>
+          </article>
+          <article class="case-card">
+            <h3>Database &amp; data modeling</h3>
+            <p>
+              Integrated MySQL 8.4 via EF Core and the Pomelo provider. Structured each payer application and
+              recredentialing record individually to power approval-rate KPIs, with distinct migration and runtime
+              connection configurations externalized to environment variables.
+            </p>
+          </article>
+          <article class="case-card">
+            <h3>Data ingestion &amp; storage</h3>
+            <p>
+              Implemented CSV import workflows for provider records, provider addresses, and client addresses using
+              containerized persistent storage paths.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="decisions-heading">
+        <div class="case-section-header" data-reveal>
+          <p class="kicker"><span class="kicker-index">04</span> Engineering decisions</p>
+          <h2 id="decisions-heading">Trade-offs measured against <em>real behavior.</em></h2>
+        </div>
+
+        <article class="case-card case-card--accent" data-reveal>
+          <div class="case-card-header">
+            <h3>1. In-request CSV imports over outbox polling</h3>
+            <span class="case-tag">Benchmark validated</span>
+          </div>
+          <div class="case-prose">
+            <p>
+              Early background processing used a Python directory poller paired with a .NET worker, which grew from
+              roughly <strong>0.5 GB to 1.2 GB</strong> of memory under load. I evaluated two alternatives:
+            </p>
+            <ul>
+              <li><strong>RabbitMQ:</strong> Assessed durable queues, persistent messages, publisher confirms, retries,
+                and dead-letter queues, then ruled it out to avoid unnecessary broker overhead.</li>
+              <li><strong>Rust outbox processor:</strong> Built and benchmarked a lighter-weight Rust outbox processor
+                against the legacy Python/.NET poller to quantify memory savings.</li>
+            </ul>
+            <p>
+              <strong>Final outcome:</strong> Research and benchmarking showed better overall performance and lower
+              memory usage by handling file imports <strong>directly within the same API request</strong> rather than
+              maintaining an outbox polling loop&mdash;eliminating background poller memory overhead and simplifying the
+              production topology.
+            </p>
+          </div>
+        </article>
+
+        <div class="case-grid" data-reveal>
+          <article class="case-card">
+            <div class="case-card-header">
+              <h3>2. Owned auth over Keycloak</h3>
+              <span class="case-tag">Architecture decision</span>
+            </div>
+            <p>
+              Instead of introducing and operating Keycloak, I built a company-owned authentication flow combining
+              JWT-based API auth with strict <strong>HTTP-only session cookies</strong> on the Next.js login
+              route&mdash;keeping session material protected while retaining full control over the stack.
+            </p>
+          </article>
+          <article class="case-card">
+            <div class="case-card-header">
+              <h3>3. No automated credentialing decisions</h3>
+              <span class="case-tag">Product constraint</span>
+            </div>
+            <p>
+              PayerNest intentionally keeps AI out of automated credentialing approvals. The platform focuses on clean
+              workflow execution, auditability, and data exchange so credentialing specialists retain full decision
+              authority.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="security-heading">
+        <div class="case-section-header" data-reveal>
+          <p class="kicker"><span class="kicker-index">05</span> Security &amp; operations</p>
+          <h2 id="security-heading">Hardened for real <em>multi-customer use.</em></h2>
+          <p>Every milestone required for full multi-customer hardening has been completed.</p>
+        </div>
+
+        <div class="case-grid" data-reveal>
+          <article class="case-card">
+            <h3>Application &amp; API security</h3>
+            <ul>
+              <li><strong>Object-level authorization:</strong> Completed tenant/client ownership validation and IDOR
+                prevention across API endpoints.</li>
+              <li><strong>Production hardening:</strong> Finalized HSTS, CORS policy, standardized responses, log
+                redaction, and tuned API rate limiting (replacing overly restrictive initial limits).</li>
+              <li><strong>Container hardening:</strong> Configured services to run as non-root users with dedicated
+                persistent storage volumes.</li>
+            </ul>
+          </article>
+          <article class="case-card">
+            <h3>Infrastructure &amp; observability</h3>
+            <ul>
+              <li><strong>Network &amp; host security:</strong> Placed ingress behind Cloudflare Tunnels (TLS
+                termination) with loopback host bindings, UFW default-deny incoming rules, and key-based SSH access.</li>
+              <li><strong>Monitoring stack:</strong> Deployed Grafana, Loki, Alloy, Prometheus, node exporter, and
+                Alertmanager for metrics, centralized logs, and alerting.</li>
+              <li><strong>KPI &amp; reporting:</strong> Completed initial credentialing vs. recredentialing
+                approval-rate dashboards across companies and payers.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" aria-labelledby="next-heading">
+        <div class="case-section-header" data-reveal>
+          <p class="kicker"><span class="kicker-index">06</span> What comes next</p>
+          <h2 id="next-heading">A simpler stack for <em>future builds.</em></h2>
+        </div>
+        <div class="case-prose" data-reveal>
+          <p>
+            PayerNest validated a simpler, lower-overhead operational model. For future applications, I am standardizing
+            server-side workloads in <strong>Rust and Bash</strong>, paired with React, PrimeReact, and
+            <strong>TanStack Start</strong> for frontends.
+          </p>
+        </div>
+
+        <div class="case-stack-grid" data-reveal>
+          <article class="case-card case-card--accent">
+            <div class="case-card-header">
+              <h3>Server-side: Rust + Bash</h3>
+              <span class="case-tag">Future standard</span>
+            </div>
+            <ul>
+              <li><strong>Rust:</strong> Predictable memory safety, low runtime overhead, and compiled binaries for
+                high-throughput APIs, ingestion, and compute-heavy services.</li>
+              <li><strong>Bash:</strong> Direct, zero-bloat automation for deployments, host orchestration, volume/file
+                operations, and operational glue on Linux.</li>
+              <li><strong>Rationale:</strong> I've never been a fan of mixing technology in a stack (i.e., using Python
+                in a .NET shop) and have always had a mentality of building tools that I use.</li>
+            </ul>
+          </article>
+          <article class="case-card">
+            <div class="case-card-header">
+              <h3>Frontend: TanStack Start</h3>
+              <span class="case-tag">Client-first</span>
+            </div>
+            <ul>
+              <li><strong>Rationale:</strong> Stepping out of Next.js allows me to focus more on React and TypeScript
+                instead of having to learn framework-specific design; and let's be honest here, SSR and SSG is dead;
+                either the market knows about your website or it doesn't.</li>
+            </ul>
+            <p>
+              Moving off Next.js for new builds in favor of TanStack Start&mdash;a full-stack React framework built on
+              TanStack Router with end-to-end type safety, explicit server boundaries, SSR/streaming, and deployment
+              flexibility without locking into a single vendor's runtime conventions.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-cta" aria-labelledby="cta-heading">
+        <div class="case-cta-inner" data-reveal>
+          <div>
+            <p class="kicker"><span class="kicker-index">07</span> Next step</p>
+            <h2 id="cta-heading">Want the person behind <em>the build?</em></h2>
+            <p>See the rest of the portfolio or reach out directly.</p>
+          </div>
+          <div class="case-cta-actions">
+            <a class="btn btn-solid" href="https://payernest.com/" target="_blank" rel="noopener noreferrer">Visit payernest.com <span aria-hidden="true">&nearr;</span></a>
+            <a class="btn btn-text" href="index.html#work">Back to portfolio <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">DD</span>
+        <div>
+          <p class="footer-name">David Duron</p>
+          <p class="footer-role">Senior Software Engineer</p>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html#story">Story</a>
+        <a href="index.html#notes">Principles</a>
+        <a href="index.html#work">Work</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+
+      <div class="footer-contact">
+        <a href="mailto:emt2dev@gmail.com">emt2dev@gmail.com</a>
+        <a href="tel:+18635957454">(863) 595-7454</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> David Duron. All rights reserved.</p>
+      <p>Built with care. <a href="#top">Back to top &uarr;</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/scripts/app.js" defer></script>
+</body>
+
+</html>
